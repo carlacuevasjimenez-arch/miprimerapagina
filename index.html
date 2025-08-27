@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Página Sencilla</title>
+  <meta name="description" content="Plantilla básica en HTML y CSS: encabezado, navegación, contenido y pie de página." />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #222;
+      --muted: #666;
+      --primary: #e91e63; /* toque rosa */
+      --card: #ffffff;
+      --border: #eaeaea;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+    }
+    .brand { font-weight: 700; letter-spacing: .2px; }
+    nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    nav a { padding: .5rem .75rem; border-radius: .6rem; }
+    nav a:hover { background: #ffe4ef; }
+
+    .hero {
+      padding: 4rem 0 3rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 .5rem; }
+    .hero p { color: var(--muted); margin: 0 auto; max-width: 60ch; }
+    .hero .cta {
+      margin-top: 1.25rem;
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: .75rem 1rem;
+      border-radius: .75rem;
+      font-weight: 600;
+    }
+    .hero .cta:hover { filter: brightness(0.95); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 1px 0 rgba(0,0,0,.03);
+    }
+    .card h3 { margin: .25rem 0 .5rem; }
+    .card p { color: var(--muted); margin: 0; }
+
+    form {
+      display: grid;
+      gap: .75rem;
+      margin: 2rem 0 3rem;
+    }
+    label { font-weight: 600; font-size: .95rem; }
+    input, textarea {
+      width: 100%;
+      padding: .7rem .8rem;
+      border: 1px solid var(--border);
+      border-radius: .6rem;
+      background: #fff;
+      font: inherit;
+    }
+    button {
+      width: fit-content;
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: .7rem 1rem;
+      border-radius: .7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(0.95); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0 2rem;
+      color: var(--muted);
+      font-size: .95rem;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Mi Sitio</div>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <section class="hero">
+      <h1>Bienvenid@ a tu página sencilla</h1>
+      <p>Esta es una plantilla básica en HTML y CSS lista para personalizar. Incluye encabezado, navegación, tarjetas de contenido y un formulario de contacto.</p>
+      <a class="cta" href="#contacto">Empieza ahora</a>
+    </section>
+
+    <section id="servicios" aria-labelledby="t-servicios">
+      <h2 id="t-servicios">Lo que puedes mostrar</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Tarjeta 1</h3>
+          <p>Un breve texto descriptivo para tu servicio o producto.</p>
+        </article>
+        <article class="card">
+          <h3>Tarjeta 2</h3>
+          <p>Otro bloque de contenido que puedes adaptar a tu proyecto.</p>
+        </article>
+        <article class="card">
+          <h3>Tarjeta 3</h3>
+          <p>Información simple con un diseño limpio y responsivo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto" aria-labelledby="t-contacto">
+      <h2 id="t-contacto">Contacto</h2>
+      <form onsubmit="event.preventDefault(); alert('¡Gracias! Tu mensaje fue enviado.'); this.reset();">
+        <div>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+        </div>
+        <div>
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+        <div>
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntame qué necesitas" required></textarea>
+        </div>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Mi Sitio. Hecho con ♥ en HTML y CSS.
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico en el pie de página
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
